@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>LlamaIndex Workflow Diagram</title>
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({ startOnLoad: true, theme: 'default' });
+  </script>
+  <style>
+    body { font-family: Arial, sans-serif; display: flex; flex-direction: column; align-items: center; padding: 20px; background-color: #f8f9fa; }
+    h2 { color: #333; }
+    .mermaid { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+  </style>
+</head>
+<body>
+  <h2>LlamaIndex Event-Driven Workflow Architecture</h2>
+  <div class="mermaid">
+    graph TD
+      A[User Input via Gradio UI] --> B[StartEvent / Workflow Trigger]
+      B --> C[Input Validation Step]
+      C -- Empty Query --> D[Return Warning / Empty Input Event]
+      C -- Valid Query --> E[Router Step]
+      
+      E -- DB / Schema Query --> F[Data Extraction Step]
+      F --> G[Pydantic Schema Validation: DatabaseChangeInfo]
+      G --> H[LLM Structured Output: astructured_predict]
+      H --> I[Structured Result Event]
+      
+      E -- General / Architectural Query --> J[Semantic Retrieval Step]
+      J --> K[Cohere Embeddings embed-multilingual-v3.0]
+      K --> L[Pinecone Vector Store Query]
+      L --> M[Context Verification]
+      M -- Context Found --> N[LLM Response Generation gpt-4o-mini]
+      M -- No Context --> O[Fallback Message Event]
+      
+      I --> P[StopEvent / Return Output to Gradio]
+      N --> P
+      D --> P
+      O --> P
+  </div>
+</body>
+</html>
